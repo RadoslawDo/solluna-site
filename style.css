@@ -26,3 +26,12 @@ body.sky{background:#0b1020}
 .sun{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0,#ffd25a 38%,#ffb02e 52%,rgba(255,176,46,.35) 60%,rgba(255,176,46,0) 72%)}
 .moon{width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(190,210,255,.45))}
 @media(max-width:600px){.sky .hero{height:290px}.sky .hero h1{font-size:42px}}
+
+.doba{text-align:center}.doba p{max-width:640px;margin:.4em auto 1em;color:#b9c2d9}
+.doba .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.doba button{font:inherit;font-size:15px;color:#e4e8f2;background:#121a33;border:1px solid #26335c;border-radius:999px;padding:7px 16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.doba button small{font-size:12px;color:#9aa6c4}
+.doba button[aria-selected=true]{background:#ffd47a;border-color:#ffd47a;color:#1a1a1a}.doba button[aria-selected=true] small{color:#4a3d1a}
+.doba button:focus-visible{outline:2px solid #7fb4ff;outline-offset:2px}
+.doba video{display:block;margin:0 auto;width:340px;max-width:80%;aspect-ratio:1;border-radius:50%;background:#000;cursor:pointer}
+.doba{margin-bottom:34px}
