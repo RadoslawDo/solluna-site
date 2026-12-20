@@ -5,7 +5,8 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 header b{font-size:20px;letter-spacing:.3px}nav a{margin-left:16px;text-decoration:none}
 h1{font-size:34px;margin:.6em 0 .2em}h2{font-size:22px;margin-top:1.8em;color:#ffd47a}
 .lead{font-size:19px;color:#b9c2d9}.hero{text-align:center}.hero img{width:260px;max-width:70%;border-radius:50%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
 .grid figure{margin:0;text-align:center}.grid img{width:100%;border-radius:50%;background:#000}
 .grid figcaption{font-size:14px;color:#9aa6c4;margin-top:6px}
 li{margin:.35em 0}footer{color:#8a96b5;font-size:14px;border-top:1px solid #1d2745;margin-top:40px}
