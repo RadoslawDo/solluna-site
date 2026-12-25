@@ -10,45 +10,56 @@
 <nav class="toc"><a href="#ustawienia">Ustawienia</a><a href="#geometria">Geometria tarczy</a><a href="#wzory">Wzory</a><a href="#dokladnosc">Dokładność</a><a href="#zrodla">Źródła</a></nav>
 
 <h2 id="ustawienia">Ustawienia</h2>
-<p>Ustawienia otwierasz w aplikacji Galaxy Wearable na telefonie, przyciskiem „Dostosuj” przy tarczy. Na zegarku przytrzymaj palec na tarczy i wybierz „Dostosuj”. Galaxy Wearable pokazuje opcje jako ikony, dlatego każda opcja ma własny obrazek.</p>
+<p>Tarczę najwygodniej konfigurować w aplikacji Galaxy Wearable na telefonie, przyciskiem „Dostosuj” przy tarczy. Na zegarku przytrzymaj palec na tarczy i wybierz „Dostosuj”. Galaxy Wearable pokazuje opcje jako ikony, dlatego każda opcja ma własny obrazek.</p>
+<p>Świeżo po instalacji albo aktualizacji pierwsze wczytanie menu konfiguracji trwa około 40 sekund, kolejne około 11 sekund.</p>
 
 <h3>Położenie</h3>
-<p>Miejsce na Ziemi ustawiasz w pięciu listach na końcu ustawień. „Półkule” wybierają północ albo południe i wschód albo zachód. Szerokość i długość geograficzną składasz z dziesiątek i jednostek stopni. Wystarczy dokładność do pełnego stopnia.</p>
+<p>Miejsce na Ziemi ustawiasz w pięciu listach na końcu ustawień. „Półkule” służą do wyboru pomiędzy półkulą północną a południową (na północ i na południe od równika) oraz wschodnią a zachodnią (na wschód i na zachód od południka zerowego, który przechodzi przez Greenwich). Żeby ograniczyć liczbę ikon, a przez to czas wczytywania konfiguratora, szerokość i długość geograficzną składasz z dziesiątek i jednostek stopni. Wystarczy dokładność do pełnego stopnia.</p>
 <table><thead><tr><th>Miejsce</th><th>Półkule</th><th>Szerokość</th><th>Długość</th></tr></thead><tbody>
 <tr><td>Warszawa (52,2° N, 21,0° E)</td><td>Północ i wschód</td><td>50° i +2°</td><td>20° i +1°</td></tr>
 <tr><td>Nowy Jork (40,7° N, 74,0° W)</td><td>Północ i zachód</td><td>40° i +1°</td><td>70° i +4°</td></tr>
 <tr><td>Sydney (33,9° S, 151,2° E)</td><td>Południe i wschód</td><td>30° i +4°</td><td>150° i +1°</td></tr>
 <tr><td>Buenos Aires (34,6° S, 58,4° W)</td><td>Południe i zachód</td><td>30° i +5°</td><td>50° i +8°</td></tr>
 </tbody></table>
-<p>Szerokość sięga 66°. Za kołem podbiegunowym Słońce latem w ogóle nie zachodzi, a zimą nie wschodzi, i elipsa wychodzi poza tarczę, więc wyższe wartości tarcza liczy jak 66°. Strefę czasową i czas letni tarcza bierze z zegarka. Ustaw więc miejsce, w którym naprawdę jesteś, albo przynajmniej miejsce z tej samej strefy czasowej.</p>
+<p>Szerokość sięga do kół podbiegunowych (ok. 66°). Bliżej biegunów latem trwa dzień polarny, a zimą noc polarna, i elipsa wychodzi poza tarczę, więc wyższe wartości tarcza liczy jak 66°. Strefę czasową i czas letni tarcza bierze z zegarka. Nie używamy GPS do określenia pozycji, więc ustaw miejsce, w którym naprawdę jesteś, albo przynajmniej miejsce z tej samej strefy czasowej.</p>
 
 <h3>Wygląd</h3>
 <ul>
-<li>„Motyw dnia” i „Motyw nocy” wybierają jedną z pięciu palet nieba i linii horyzontu. Paleta zmienia się płynnie, gdy Słońce przechodzi od 6° nad horyzontem do 6° pod nim.</li>
+<li>„Motyw dnia” i „Motyw nocy” wybierają jedną z pięciu palet nieba i linii horyzontu. Zestaw palet jest taki sam, więc jak nie chcesz zmian, to po prostu ustaw to samo dla dnia i nocy. Gdy Słońce przechodzi od 6° nad horyzontem do 6° pod nim, kolorystyka płynnie przechodzi między dzienną a nocną.</li>
 <li>„Gwiazdy” mają trzy tryby: wyłączone, tylko nocą (gwiazdy pojawiają się o zmierzchu, w tym samym rytmie co paleta nocna) i zawsze.</li>
 <li>„Gwiazdy: gęstość i zakres” mają sześć opcji. Pierwsze trzy rysują gwiazdy na całej tarczy: same gwiazdozbiory, do tego gwiazdy jaśniejsze od 2,5 magnitudo albo jaśniejsze od 3,0 magnitudo. Kolejne trzy pokazują te same gęstości tylko w nocnej części tarczy, pod linią horyzontu.</li>
-<li>„Etykiety wysokości ↑/↓” pokazują przy Słońcu i Księżycu wysokość nad horyzontem w stopniach. „Znaczniki minut” rysują 48 kresek między godzinami.</li>
-<li>„Wskazówki” mają cztery style. „Tryb AOD” ustawia ekran wygaszony: „Minimalny” zostawia wskazówki, Słońce i Księżyc, „Domyślny” dodaje tor Słońca, linię horyzontu i pola informacji, a „Jasny” rysuje wszystko półtora raza jaśniej. W AOD Słońce i Księżyc mają postać obrysu, Księżyc w aktualnej fazie.</li>
+<li>„Etykiety wysokości ↑/↓” pokazują przy Słońcu i Księżycu wysokość nad horyzontem w stopniach.</li>
+<li>„Znaczniki minut” rysują 48 kresek między godzinami.</li>
+<li>„Wskazówki” mają cztery style.</li>
+<li>„Tryb AOD” ustawia ekran wygaszony: „Minimalny” zostawia wskazówki, Słońce i Księżyc, „Domyślny” dodaje tor Słońca, linię horyzontu i pola informacji, a „Jasny” rysuje wszystko półtora raza jaśniej. W AOD Słońce i Księżyc mają postać obrysu (Księżyc w aktualnej fazie).</li>
 </ul>
 
 <h3>Pola informacji</h3>
-<p>Tarcza ma sześć pól: cztery łuki na obwodzie (lewa i prawa góra, lewy i prawy dół), pierścień u góry środka i duże pole na środku. Każde pole pokazuje jedno z wbudowanych źródeł: baterię, kroki, dzień tygodnia, datę i czas w formacie ISO, najbliższy wschód albo zachód Słońca, pogodę albo komplikację z innej aplikacji. Komplikację wybierasz w zakładce „Kompozycje”. Pola na obwodzie mają też „Baterię (kolor)”: pasek robi się żółty poniżej 50% i czerwony poniżej 25%. Pola na środku mają „Słabą baterię”, czyli ikonę widoczną tylko poniżej 50%. „Rozmiar napisów komplikacji” zmienia czcionkę komplikacji na obwodzie w czterech krokach. Tekst dłuższy od łuku kończy się wielokropkiem.</p>
+<p>
+    Tarcza ma sześć pól: cztery łuki na obwodzie (lewa i prawa góra, lewy i prawy dół), pole nieco powyżej środka tarczy i duże pole poniżej środka. Każde pole pokazuje jedno z wbudowanych źródeł: baterię, kroki, dzień tygodnia, datę i czas w formacie ISO, najbliższy wschód albo zachód Słońca, pogodę albo komplikację z innej aplikacji. Wybierasz ją wtedy w zakładce „Kompozycje”. Pola na obwodzie mają też „Baterię (kolor)”: pasek robi się żółty poniżej 50% i czerwony poniżej 25%. Pola na środku mają „Słabą baterię”, czyli ikonę widoczną tylko poniżej 50%. Dodałem to, bo często zapominałem naładować zegarek i potrzebowałem dużego, wyraźnego ostrzeżenia, że już czas podłączyć go do prądu. „Rozmiar napisów komplikacji” zmienia czcionkę komplikacji na obwodzie w czterech krokach. Tekst dłuższy od łuku kończy się wielokropkiem.</p>
 
 <h2 id="geometria">Geometria tarczy</h2>
-<p>Tarcza ma 450 × 450 punktów, a środek leży w punkcie (225, 225). Słońce w ciągu doby zatacza na niebie okrąg wokół bieguna niebieskiego. Tarcza pokazuje ten okrąg z boku, z perspektywy obserwatora patrzącego na południe, więc okrąg wygląda jak pionowa elipsa o półosiach 135 i 175 punktów. Słońce stoi na niej w miejscu wyznaczonym przez kąt godzinny <i>H</i>: w południe na górze, o północy na dole.</p>
+<p>
+    Tarcza ma 450 × 450 punktów, a środek leży w punkcie (225, 225). Słońce w ciągu doby zatacza na niebie okrąg wokół bieguna niebieskiego. Tarcza pokazuje ten okrąg z boku, z perspektywy obserwatora patrzącego na południe (lub północ, gdy jesteś na półkuli południowej), więc okrąg wygląda jak pionowa elipsa o półosiach 135 i 175 punktów. Słońce stoi na niej w miejscu wyznaczonym przez kąt godzinny <i>H</i>: w południe na górze, o północy na dole.</p>
 <math display="block"><mi>x</mi><mo>=</mo><mn>225</mn><mo>+</mo><mn>135</mn><mo>·</mo><mi>sin</mi><mi>H</mi></math>
 <math display="block"><mi>y</mi><mo>=</mo><mn>225</mn><mo>−</mo><mn>175</mn><mo>·</mo><mi>cos</mi><mi>H</mi></math>
+
 <p>Linia horyzontu przecina elipsę na wysokości</p>
 <math display="block"><msub><mi>y</mi><mtext>h</mtext></msub><mo>=</mo><mn>225</mn><mo>+</mo><mn>175</mn><mo>·</mo><mi>tan</mi><mi>φ</mi><mo>·</mo><mi>tan</mi><mi>δ</mi></math>
 <p>gdzie <i>φ</i> to szerokość geograficzna, a <i>δ</i> deklinacja Słońca. Słońce jest nad linią dokładnie wtedy, gdy <i>cos H</i> &gt; −<i>tan φ · tan δ</i>, czyli w tych samych godzinach co nad prawdziwym horyzontem. Część elipsy nad linią odpowiada więc długości dnia: latem linia schodzi w dół, zimą wędruje w górę, a w dniu równonocy przechodzi przez środek.</p>
-<p>Na półkuli południowej obserwator patrzy na północ, więc obraz jest odbity w poziomie. Księżyc ma własną elipsę policzoną tak samo z jego deklinacji. Gdy jej górny brzeg wychodziłby poza tarczę, tarcza ściska ją w pionie, a punkty przecięcia z linią horyzontu zostają na miejscu. Pod horyzontem Księżyc jest przyciemniony. Kształt fazy powstaje z 22 poziomych pasków po 1 punkcie, bo format tarcz Wear OS (Watch Face Format) nie ma przycinania kształtów.</p>
-<p>Mapa gwiazd to planisfera z biegunem niebieskim w środku tarczy, w skali 2,25 punktu na stopień. Dla półkuli północnej sięga do deklinacji −10°, dla południowej do +10°. Mapa obraca się o miejscowy czas gwiazdowy, więc gwiazdozbiory stoją na tarczy tam, gdzie na niebie.</p>
+
+<p>
+    Na półkuli południowej obraz jest więc odbity w poziomie. Księżyc ma własną elipsę policzoną tak samo z jego deklinacji. Gdy jej górny brzeg wychodziłby poza tarczę, tarcza ściska ją w pionie, a punkty przecięcia z linią horyzontu zostają na miejscu. Dolny brzeg może wystawać poza tarczę: Księżyc chowa się wtedy za krawędzią w najniższym punkcie toru, głęboko pod horyzontem. Kształt fazy powstaje z 22 poziomych pasków po 1 punkcie, bo format tarcz Wear OS (Watch Face Format) rysuje kształty tylko w całości.
+</p>
+<p>
+    Mapa gwiazd to planisfera z biegunem niebieskim w środku tarczy, w skali 2,25 punktu na stopień. Dla półkuli północnej sięga do deklinacji −10°, dla południowej do +10°. Jest ułożona tak samo jak tor Słońca: u góry południe (na półkuli południowej północ), w dół od środka niebo po stronie bieguna. Mapa obraca się o miejscowy czas gwiazdowy, więc w każdej chwili widać, które gwiazdozbiory górują nad południkiem. Linia horyzontu na tarczy należy do toru Słońca. Prawdziwy horyzont ma na mapie kształt litery U: przechodzi przez punkty wschodni i zachodni przy krawędziach tarczy na wysokości jej środka, a najniżej schodzi w punkcie północnym (na półkuli południowej w południowym), w Warszawie około 117 punktów pod środkiem. Gwiazdy widoczne w danej chwili zajmują więc środek i górną część mapy. Z rysowaną linią horyzontu prawdziwy horyzont zgadza się tylko w dniach równonocy, w punktach wschodnim i zachodnim.
+</p>
 
 <h2 id="wzory">Wzory</h2>
 <p>Wszystkie obliczenia odbywają się na zegarku, w wyrażeniach formatu tarcz. Kąty są w stopniach, czas w minutach. <i>N</i> to dzień roku (1 = 1 stycznia), <i>t</i> to czas UTC w minutach od północy, <i>λ</i> to długość geograficzna (wschodnia dodatnia).</p>
 
 <h3>Słońce</h3>
-<p>Deklinacja i równanie czasu pochodzą z przybliżeń dla dnia roku. Wzór deklinacji uwzględnia mimośród orbity Ziemi, a jego błąd nie przekracza 0,2°:</p>
+<p>Deklinacja i równanie czasu pochodzą z przybliżeń dla dnia roku. Wzór deklinacji uwzględnia mimośród orbity Ziemi, a jego błąd mieści się w 0,2°:</p>
 <math display="block"><mi>δ</mi><mo>=</mo><mo>−</mo><mi>arcsin</mi><mo>(</mo><mn>0,39779</mn><mo>·</mo><mi>cos</mi><mo>(</mo><mn>0,98565</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>+</mo><mn>10</mn><mo>)</mo><mo>+</mo><mn>1,914</mn><mo>°</mo><mo>·</mo><mi>sin</mi><mo>(</mo><mn>0,98565</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>)</mo><mo>)</mo><mo>)</mo></math>
 <math display="block"><mi>E</mi><mo>=</mo><mn>9,87</mn><mo>·</mo><mi>sin</mi><mn>2</mn><mi>B</mi><mo>−</mo><mn>7,53</mn><mo>·</mo><mi>cos</mi><mi>B</mi><mo>−</mo><mn>1,5</mn><mo>·</mo><mi>sin</mi><mi>B</mi></math>
 <math display="block"><mi>B</mi><mo>=</mo><mn>0,989</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>81</mn><mo>)</mo></math>
@@ -58,17 +69,20 @@
 <p>Wschód i zachód liczą się dla wysokości −0,833°, która uwzględnia refrakcję atmosfery i promień tarczy Słońca:</p>
 <math display="block"><mi>cos</mi><msub><mi>H</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>(</mo><mo>−</mo><mn>0,833</mn><mo>°</mo><mo>)</mo><mo>−</mo><mi>sin</mi><mi>φ</mi><mi>sin</mi><mi>δ</mi></mrow><mrow><mi>cos</mi><mi>φ</mi><mi>cos</mi><mi>δ</mi></mrow></mfrac></math>
 <math display="block"><msub><mi>t</mi><mtext>wsch/zach</mtext></msub><mo>=</mo><mn>720</mn><mo>−</mo><mn>4</mn><mi>λ</mi><mo>−</mo><mi>E</mi><mo>∓</mo><mn>4</mn><msub><mi>H</mi><mn>0</mn></msub></math>
-<p>Wynik w minutach UTC tarcza przelicza na czas zegarka. Pole „Wschód/zachód słońca” pokazuje wschód, gdy Słońce jest pod horyzontem, i zachód, gdy jest nad nim. Etykieta wysokości pokazuje wysokość geometryczną <i>h</i>, bez refrakcji.</p>
+<p>Wynik w minutach UTC tarcza przelicza na czas zegarka. Pole „Wschód/zachód słońca” pokazuje wschód, gdy Słońce jest pod horyzontem, i zachód, gdy jest nad nim. Etykieta wysokości pokazuje wysokość geometryczną <i>h</i>. Refrakcję uwzględniają tylko godziny wschodu i zachodu.</p>
 
 <h3>Księżyc</h3>
-<p>Położenie Księżyca na elipsie wynika z jego elongacji <i>ψ</i>, czyli kątowej odległości od Słońca. Tarcza liczy ją z głównych wyrazów teorii ruchu Księżyca (Meeus), gdzie <i>n</i> to liczba dni od 1 stycznia 2000:</p>
+<p>
+    Położenie Księżyca na elipsie wynika z jego elongacji <i>ψ</i>, czyli kątowej odległości od Słońca. Tarcza liczy ją z głównych wyrazów teorii ruchu Księżyca (Meeus), gdzie <i>n</i> to liczba dni od 1 stycznia 2000:</p>
 <math display="block"><mi>D</mi><mo>=</mo><mn>297,850</mn><mo>°</mo><mo>+</mo><mn>12,190749</mn><mo>°</mo><mo>·</mo><mi>n</mi></math>
 <math display="block"><mi>M</mi><mo>′</mo><mo>=</mo><mn>134,963</mn><mo>°</mo><mo>+</mo><mn>13,064993</mn><mo>°</mo><mo>·</mo><mi>n</mi></math>
 <math display="block"><mi>M</mi><mo>=</mo><mn>357,529</mn><mo>°</mo><mo>+</mo><mn>0,985600</mn><mo>°</mo><mo>·</mo><mi>n</mi></math>
 <math display="block"><mi>ψ</mi><mo>=</mo><mi>D</mi><mo>+</mo><mn>6,289</mn><mi>sin</mi><mi>M</mi><mo>′</mo><mo>+</mo><mn>1,274</mn><mi>sin</mi><mo>(</mo><mn>2</mn><mi>D</mi><mo>−</mo><mi>M</mi><mo>′</mo><mo>)</mo><mo>+</mo><mn>0,658</mn><mi>sin</mi><mn>2</mn><mi>D</mi><mo>−</mo><mn>2,101</mn><mi>sin</mi><mi>M</mi></math>
-<p>Kąt godzinny Księżyca to <i>H</i> − <i>ψ</i>. Deklinację tarcza przyjmuje jak dla punktu ekliptyki odległego o <i>ψ</i> od Słońca:</p>
+<p>
+    Kąt godzinny Księżyca to <i>H</i> − <i>ψ</i>. Deklinację tarcza przyjmuje jak dla punktu ekliptyki odległego o <i>ψ</i> od Słońca:</p>
 <math display="block"><msub><mi>δ</mi><mtext>K</mtext></msub><mo>=</mo><mi>arcsin</mi><mo>(</mo><mn>0,3978</mn><mo>·</mo><mi>sin</mi><mo>(</mo><mn>0,9856</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>80</mn><mo>)</mo><mo>+</mo><mi>ψ</mi><mo>)</mo><mo>)</mo></math>
-<p>Fazę (dni od nowiu) podaje zegarek. Oświetlona część w każdym wierszu tarczy Księżyca sięga od <i>c</i> · cos <i>f</i> do <i>c</i>, gdzie <i>c</i> to połowa szerokości wiersza, a <i>f</i> to faza jako kąt (360° na 29,53 doby). W AOD ten sam kształt tworzą dwa łuki: półokrąg brzegu i półelipsa terminatora o poziomej półosi 11 · |cos <i>f</i>| punktu.</p>
+<p>
+    Fazę (dni od nowiu) podaje zegarek. Oświetlona część w każdym wierszu tarczy Księżyca sięga od <i>c</i> · cos <i>f</i> do <i>c</i>, gdzie <i>c</i> to połowa szerokości wiersza, a <i>f</i> to faza jako kąt (360° na 29,53 doby). W AOD ten sam kształt tworzą dwa łuki: półokrąg brzegu i półelipsa terminatora o poziomej półosi 11 · |cos <i>f</i>| punktu.</p>
 
 <h3>Gwiazdy</h3>
 <p>Mapa obraca się o miejscowy czas gwiazdowy:</p>
@@ -85,8 +99,10 @@
 <tr><td>60°</td><td>0,7 min</td><td>2,4 min</td></tr>
 <tr><td>66°</td><td>1,0 min</td><td>10,2 min</td></tr>
 </tbody></table>
-<p>Pozostała różnica pochodzi głównie z przybliżenia równania czasu (do 1,2 minuty). Przy 66° w okolicy przesilenia Słońce ledwie muska horyzont, więc nawet ułamek stopnia przesuwa wschód o kilka minut. Tarcza pokazuje godzinę z dokładnością do pełnej minuty. Pogodynki liczą dla dokładnej pozycji, a tarcza dla pełnych stopni: 1° długości to 4 minuty, a 1° szerokości w Polsce w czerwcu to około 5 minut.</p>
-<p>Czas gwiazdowy zgadza się ze wzorem IAU co do 0,04° w 2027 roku. Gwiazdy mają położenia z epoki 2000,0, a precesja przesunęła je od tamtej pory o około 0,4°, czyli mniej niż punkt na tarczy. Położenie Księżyca jest przybliżone: elongacja z głównych wyrazów teorii ma błąd rzędu 1°, a deklinacja pomija nachylenie orbity Księżyca do ekliptyki, które sięga 5,1°. Księżyc na tarczy dobrze pokazuje kierunek i porę wschodu, a jego wysokość może odbiegać od prawdziwej o kilka stopni.</p>
+<p>
+    Pozostała różnica pochodzi głównie z przybliżenia równania czasu (do 1,2 minuty). Przy 66° w okolicy przesilenia Słońce ledwie muska horyzont, więc nawet ułamek stopnia przesuwa wschód o kilka minut. Tarcza pokazuje godzinę z dokładnością do pełnej minuty. Pogodynki liczą dla dokładnej pozycji, a tarcza dla pełnych stopni: 1° długości to 4 minuty, a 1° szerokości w Polsce w czerwcu to około 5 minut.</p>
+<p>
+    Czas gwiazdowy zgadza się ze wzorem IAU co do 0,04° w 2027 roku. Gwiazdy mają położenia z epoki 2000,0, a precesja przesunęła je od tamtej pory o około 0,4°, czyli mniej niż punkt na tarczy. Położenie Księżyca jest przybliżone: elongacja z głównych wyrazów teorii ma błąd rzędu 1°, a deklinacja pomija nachylenie orbity Księżyca do ekliptyki, które sięga 5,1°. Księżyc na tarczy dobrze pokazuje kierunek i porę wschodu, a jego wysokość może odbiegać od prawdziwej o kilka stopni.</p>
 
 <h2 id="zrodla">Źródła</h2>
 <ul>

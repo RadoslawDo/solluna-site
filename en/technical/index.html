@@ -10,39 +10,42 @@
 <nav class="toc"><a href="#settings">Settings</a><a href="#geometry">Face geometry</a><a href="#formulas">Formulas</a><a href="#accuracy">Accuracy</a><a href="#sources">Sources</a></nav>
 
 <h2 id="settings">Settings</h2>
-<p>Open the settings in the Galaxy Wearable app on your phone with the “Customize” button next to the watch face. On the watch, touch and hold the face and choose “Customize”. Galaxy Wearable shows the options as icons, so every option has its own picture.</p>
+<p>The easiest way to set up the watch face is the Galaxy Wearable app on your phone, with the “Customize” button next to the face. On the watch, touch and hold the face and choose “Customize”. Galaxy Wearable shows the options as icons, so every option has its own picture.</p>
+<p>Right after you install or update the watch face, the settings menu takes about 40 seconds to load the first time and about 11 seconds after that.</p>
 
 <h3>Location</h3>
-<p>You set your place on Earth with five lists at the end of the settings. “Hemispheres” chooses north or south and east or west. You build latitude and longitude from tens and units of degrees. Whole degrees are precise enough.</p>
+<p>You set your place on Earth with five lists at the end of the settings. “Hemispheres” chooses between the northern and the southern hemisphere (north and south of the equator) and between the eastern and the western one (east and west of the prime meridian, which runs through Greenwich). To keep the number of icons in the settings low, and with it the time the settings take to load, you build latitude and longitude from tens and units of degrees. Whole degrees are precise enough.</p>
 <table><thead><tr><th>Place</th><th>Hemispheres</th><th>Latitude</th><th>Longitude</th></tr></thead><tbody>
 <tr><td>Warsaw (52.2° N, 21.0° E)</td><td>North and east</td><td>50° and +2°</td><td>20° and +1°</td></tr>
 <tr><td>New York (40.7° N, 74.0° W)</td><td>North and west</td><td>40° and +1°</td><td>70° and +4°</td></tr>
 <tr><td>Sydney (33.9° S, 151.2° E)</td><td>South and east</td><td>30° and +4°</td><td>150° and +1°</td></tr>
 <tr><td>Buenos Aires (34.6° S, 58.4° W)</td><td>South and west</td><td>30° and +5°</td><td>50° and +8°</td></tr>
 </tbody></table>
-<p>Latitude goes up to 66°. Beyond the polar circle the Sun stays up all summer and below the horizon all winter, and the ellipse leaves the face, so the face treats higher values as 66°. The time zone and daylight saving time come from the watch. Set the place where you actually are, or at least a place in the same time zone.</p>
+<p>Latitude goes up to the polar circles (about 66°). Closer to the poles summer brings polar day and winter brings polar night, and the ellipse leaves the face, so the face treats higher values as 66°. The time zone and daylight saving time come from the watch. We don’t use GPS to find your position, so set the place where you actually are, or at least a place in the same time zone.</p>
 
 <h3>Appearance</h3>
 <ul>
-<li>“Day theme” and “Night theme” choose one of five palettes for the sky and the horizon line. The palette changes smoothly while the Sun moves from 6° above the horizon to 6° below it.</li>
+<li>“Day theme” and “Night theme” choose one of five palettes for the sky and the horizon line. Both lists offer the same palettes, so if you want the colours to stay the same, simply choose the same palette for day and night. While the Sun moves from 6° above the horizon to 6° below it, the colours change smoothly between the day and the night palette.</li>
 <li>“Stars” has three modes: off, night only (the stars appear at dusk, in step with the night palette) and always.</li>
 <li>“Stars: density and area” has six options. The first three draw stars across the whole face: constellations only, plus stars brighter than magnitude 2.5, or brighter than magnitude 3.0. The other three show the same densities only in the night part of the face, below the horizon line.</li>
-<li>“Altitude labels ↑/↓” show the altitude of the Sun and the Moon above the horizon in degrees. “Minute ticks” draw 48 marks between the hours.</li>
-<li>“Hands” come in four styles. “AOD mode” sets up the dimmed screen: “Minimal” keeps the hands, the Sun and the Moon, “Default” adds the Sun’s path, the horizon line and the information slots, and “Bright” draws everything one and a half times brighter. In AOD the Sun and the Moon appear as outlines, the Moon in its current phase.</li>
+<li>“Altitude labels ↑/↓” show the altitude of the Sun and the Moon above the horizon in degrees.</li>
+<li>“Minute ticks” draw 48 marks between the hours.</li>
+<li>“Hands” come in four styles.</li>
+<li>“AOD mode” sets up the dimmed screen: “Minimal” keeps the hands, the Sun and the Moon, “Default” adds the Sun’s path, the horizon line and the information slots, and “Bright” draws everything one and a half times brighter. In AOD the Sun and the Moon appear as outlines (the Moon in its current phase).</li>
 </ul>
 
 <h3>Information slots</h3>
-<p>The face has six slots: four arcs along the rim (top left, top right, bottom left, bottom right), a ring at the top of the centre and a large slot in the middle. Each slot shows one built-in source: battery, steps, day of the week, ISO date and time, the next sunrise or sunset, weather, or a complication from another app. You pick the complication on the complications tab. The rim slots also offer “Battery (color)”: the bar turns yellow below 50% and red below 25%. The centre slots offer “Low battery”, an icon that appears only below 50%. “Complication text size” sets the font of the rim complications in four steps. Text longer than the arc ends with an ellipsis.</p>
+<p>The face has six slots: four arcs along the rim (top left, top right, bottom left, bottom right), a slot just above the centre of the face and a large slot below the centre. Each slot shows one built-in source: battery, steps, day of the week, ISO date and time, the next sunrise or sunset, weather, or a complication from another app. You then pick it on the complications tab. The rim slots also offer “Battery (color)”: the bar turns yellow below 50% and red below 25%. The centre slots offer “Low battery”, an icon that appears only below 50%. I added it because I often forgot to charge my watch and needed a big, clear warning that it was time to plug it in. “Complication text size” sets the font of the rim complications in four steps. Text longer than the arc ends with an ellipsis.</p>
 
 <h2 id="geometry">Face geometry</h2>
-<p>The face measures 450 × 450 points with its centre at (225, 225). Over a day the Sun traces a circle around the celestial pole. The face shows this circle from the side, as seen by an observer facing south, so the circle becomes a vertical ellipse with semi-axes of 135 and 175 points. The Sun sits on it at the point given by its hour angle <i>H</i>: at the top at noon and at the bottom at midnight.</p>
+<p>The face measures 450 × 450 points with its centre at (225, 225). Over a day the Sun traces a circle around the celestial pole. The face shows this circle from the side, as seen by an observer facing south (or north, when you are in the southern hemisphere), so the circle becomes a vertical ellipse with semi-axes of 135 and 175 points. The Sun sits on it at the point given by its hour angle <i>H</i>: at the top at noon and at the bottom at midnight.</p>
 <math display="block"><mi>x</mi><mo>=</mo><mn>225</mn><mo>+</mo><mn>135</mn><mo>·</mo><mi>sin</mi><mi>H</mi></math>
 <math display="block"><mi>y</mi><mo>=</mo><mn>225</mn><mo>−</mo><mn>175</mn><mo>·</mo><mi>cos</mi><mi>H</mi></math>
 <p>The horizon line crosses the ellipse at</p>
 <math display="block"><msub><mi>y</mi><mtext>h</mtext></msub><mo>=</mo><mn>225</mn><mo>+</mo><mn>175</mn><mo>·</mo><mi>tan</mi><mi>φ</mi><mo>·</mo><mi>tan</mi><mi>δ</mi></math>
 <p>where <i>φ</i> is the latitude and <i>δ</i> the Sun’s declination. The Sun is above the line exactly when <i>cos H</i> &gt; −<i>tan φ · tan δ</i>, which gives the same hours as the real horizon. The part of the ellipse above the line therefore matches the length of the day: in summer the line moves down, in winter it moves up, and on the equinox it passes through the centre.</p>
-<p>In the southern hemisphere the observer faces north, so the picture is mirrored horizontally. The Moon has its own ellipse, computed the same way from its declination. When its top would leave the face, the face squeezes it vertically and keeps the points where it crosses the horizon line. Below the horizon the Moon is dimmed. The phase is drawn with 22 horizontal stripes of 1 point each, because the Wear OS watch face format (Watch Face Format) has no shape clipping.</p>
-<p>The star map is a planisphere with the celestial pole at the centre of the face, at 2.25 points per degree. In the northern hemisphere it reaches declination −10°, in the southern hemisphere +10°. The map rotates with local sidereal time, so the constellations stand on the face where they are in the sky.</p>
+<p>In the southern hemisphere the picture is therefore mirrored horizontally. The Moon has its own ellipse, computed the same way from its declination. When its top would leave the face, the face squeezes it vertically and keeps the points where it crosses the horizon line. The bottom of the ellipse can extend beyond the face: the Moon then hides behind the edge at the lowest point of its path, far below the horizon. The phase is drawn with 22 horizontal stripes of 1 point each, because the Wear OS watch face format (Watch Face Format) draws shapes only whole.</p>
+<p>The star map is a planisphere with the celestial pole at the centre of the face, at 2.25 points per degree. In the northern hemisphere it reaches declination −10°, in the southern hemisphere +10°. It is oriented like the Sun’s path: south at the top (north in the southern hemisphere), and below the centre the sky on the side of the pole. The map rotates with local sidereal time, so at any moment you can see which constellations stand on the meridian. The horizon line on the face belongs to the Sun’s path. On the map the real horizon is U-shaped: it passes through the east and west points near the edges of the face, level with its centre, and reaches its lowest point at the north point (the south point in the southern hemisphere), in Warsaw about 117 points below the centre. The stars visible at a given moment therefore fill the centre and the upper part of the map. The real horizon meets the drawn horizon line only on the equinoxes, at the east and west points.</p>
 
 <h2 id="formulas">Formulas</h2>
 <p>All calculations run on the watch, as watch face format expressions. Angles are in degrees and times in minutes. <i>N</i> is the day of the year (1 = 1 January), <i>t</i> is UTC in minutes after midnight, <i>λ</i> is the longitude (east positive).</p>
@@ -58,7 +61,7 @@
 <p>Sunrise and sunset use an altitude of −0.833°, which accounts for atmospheric refraction and the radius of the solar disc:</p>
 <math display="block"><mi>cos</mi><msub><mi>H</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>(</mo><mo>−</mo><mn>0.833</mn><mo>°</mo><mo>)</mo><mo>−</mo><mi>sin</mi><mi>φ</mi><mi>sin</mi><mi>δ</mi></mrow><mrow><mi>cos</mi><mi>φ</mi><mi>cos</mi><mi>δ</mi></mrow></mfrac></math>
 <math display="block"><msub><mi>t</mi><mtext>rise/set</mtext></msub><mo>=</mo><mn>720</mn><mo>−</mo><mn>4</mn><mi>λ</mi><mo>−</mo><mi>E</mi><mo>∓</mo><mn>4</mn><msub><mi>H</mi><mn>0</mn></msub></math>
-<p>The face converts the result from UTC minutes to watch time. The “Sunrise/sunset” slot shows the sunrise while the Sun is below the horizon and the sunset while it is above. The altitude label shows the geometric altitude <i>h</i>, without refraction.</p>
+<p>The face converts the result from UTC minutes to watch time. The “Sunrise/sunset” slot shows the sunrise while the Sun is below the horizon and the sunset while it is above. The altitude label shows the geometric altitude <i>h</i>. Refraction enters only the sunrise and sunset times.</p>
 
 <h3>The Moon</h3>
 <p>The Moon’s place on its ellipse follows from its elongation <i>ψ</i>, its angular distance from the Sun. The face computes it from the main terms of the lunar theory (Meeus), where <i>n</i> is the number of days since 1 January 2000:</p>
