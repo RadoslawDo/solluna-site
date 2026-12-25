@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sol&Luna – technical notes: settings, formulas, accuracy</title><meta name="description" content="How to set up the Sol&Luna watch face and how it computes the positions of the Sun, the Moon and the stars: formulas, face geometry and measured accuracy.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/img/preview.png">
+<link rel="alternate" hreflang="pl" href="https://solluna.rdominiak.pl/technikalia/"></head><body>
+<header><b>Sol&amp;Luna</b><nav><a href="/en/">Sol&amp;Luna</a><a href="/changelog/">Changelog</a><a href="/technikalia/">Polski</a></nav></header>
+<main class="tech">
+<h1>Technical notes</h1>
+<p class="lead">How to set up the watch face and where the positions of the Sun, the Moon and the stars come from. This page describes version 0.2.0.</p>
+<nav class="toc"><a href="#settings">Settings</a><a href="#geometry">Face geometry</a><a href="#formulas">Formulas</a><a href="#accuracy">Accuracy</a><a href="#sources">Sources</a></nav>
+
+<h2 id="settings">Settings</h2>
+<p>Open the settings in the Galaxy Wearable app on your phone with the “Customize” button next to the watch face. On the watch, touch and hold the face and choose “Customize”. Galaxy Wearable shows the options as icons, so every option has its own picture.</p>
+
+<h3>Location</h3>
+<p>You set your place on Earth with five lists at the end of the settings. “Hemispheres” chooses north or south and east or west. You build latitude and longitude from tens and units of degrees. Whole degrees are precise enough.</p>
+<table><thead><tr><th>Place</th><th>Hemispheres</th><th>Latitude</th><th>Longitude</th></tr></thead><tbody>
+<tr><td>Warsaw (52.2° N, 21.0° E)</td><td>North and east</td><td>50° and +2°</td><td>20° and +1°</td></tr>
+<tr><td>New York (40.7° N, 74.0° W)</td><td>North and west</td><td>40° and +1°</td><td>70° and +4°</td></tr>
+<tr><td>Sydney (33.9° S, 151.2° E)</td><td>South and east</td><td>30° and +4°</td><td>150° and +1°</td></tr>
+<tr><td>Buenos Aires (34.6° S, 58.4° W)</td><td>South and west</td><td>30° and +5°</td><td>50° and +8°</td></tr>
+</tbody></table>
+<p>Latitude goes up to 66°. Beyond the polar circle the Sun stays up all summer and below the horizon all winter, and the ellipse leaves the face, so the face treats higher values as 66°. The time zone and daylight saving time come from the watch. Set the place where you actually are, or at least a place in the same time zone.</p>
+
+<h3>Appearance</h3>
+<ul>
+<li>“Day theme” and “Night theme” choose one of five palettes for the sky and the horizon line. The palette changes smoothly while the Sun moves from 6° above the horizon to 6° below it.</li>
+<li>“Stars” has three modes: off, night only (the stars appear at dusk, in step with the night palette) and always.</li>
+<li>“Stars: density and area” has six options. The first three draw stars across the whole face: constellations only, plus stars brighter than magnitude 2.5, or brighter than magnitude 3.0. The other three show the same densities only in the night part of the face, below the horizon line.</li>
+<li>“Altitude labels ↑/↓” show the altitude of the Sun and the Moon above the horizon in degrees. “Minute ticks” draw 48 marks between the hours.</li>
+<li>“Hands” come in four styles. “AOD mode” sets up the dimmed screen: “Minimal” keeps the hands, the Sun and the Moon, “Default” adds the Sun’s path, the horizon line and the information slots, and “Bright” draws everything one and a half times brighter. In AOD the Sun and the Moon appear as outlines, the Moon in its current phase.</li>
+</ul>
+
+<h3>Information slots</h3>
+<p>The face has six slots: four arcs along the rim (top left, top right, bottom left, bottom right), a ring at the top of the centre and a large slot in the middle. Each slot shows one built-in source: battery, steps, day of the week, ISO date and time, the next sunrise or sunset, weather, or a complication from another app. You pick the complication on the complications tab. The rim slots also offer “Battery (color)”: the bar turns yellow below 50% and red below 25%. The centre slots offer “Low battery”, an icon that appears only below 50%. “Complication text size” sets the font of the rim complications in four steps. Text longer than the arc ends with an ellipsis.</p>
+
+<h2 id="geometry">Face geometry</h2>
+<p>The face measures 450 × 450 points with its centre at (225, 225). Over a day the Sun traces a circle around the celestial pole. The face shows this circle from the side, as seen by an observer facing south, so the circle becomes a vertical ellipse with semi-axes of 135 and 175 points. The Sun sits on it at the point given by its hour angle <i>H</i>: at the top at noon and at the bottom at midnight.</p>
+<math display="block"><mi>x</mi><mo>=</mo><mn>225</mn><mo>+</mo><mn>135</mn><mo>·</mo><mi>sin</mi><mi>H</mi></math>
+<math display="block"><mi>y</mi><mo>=</mo><mn>225</mn><mo>−</mo><mn>175</mn><mo>·</mo><mi>cos</mi><mi>H</mi></math>
+<p>The horizon line crosses the ellipse at</p>
+<math display="block"><msub><mi>y</mi><mtext>h</mtext></msub><mo>=</mo><mn>225</mn><mo>+</mo><mn>175</mn><mo>·</mo><mi>tan</mi><mi>φ</mi><mo>·</mo><mi>tan</mi><mi>δ</mi></math>
+<p>where <i>φ</i> is the latitude and <i>δ</i> the Sun’s declination. The Sun is above the line exactly when <i>cos H</i> &gt; −<i>tan φ · tan δ</i>, which gives the same hours as the real horizon. The part of the ellipse above the line therefore matches the length of the day: in summer the line moves down, in winter it moves up, and on the equinox it passes through the centre.</p>
+<p>In the southern hemisphere the observer faces north, so the picture is mirrored horizontally. The Moon has its own ellipse, computed the same way from its declination. When its top would leave the face, the face squeezes it vertically and keeps the points where it crosses the horizon line. Below the horizon the Moon is dimmed. The phase is drawn with 22 horizontal stripes of 1 point each, because the Wear OS watch face format (Watch Face Format) has no shape clipping.</p>
+<p>The star map is a planisphere with the celestial pole at the centre of the face, at 2.25 points per degree. In the northern hemisphere it reaches declination −10°, in the southern hemisphere +10°. The map rotates with local sidereal time, so the constellations stand on the face where they are in the sky.</p>
+
+<h2 id="formulas">Formulas</h2>
+<p>All calculations run on the watch, as watch face format expressions. Angles are in degrees and times in minutes. <i>N</i> is the day of the year (1 = 1 January), <i>t</i> is UTC in minutes after midnight, <i>λ</i> is the longitude (east positive).</p>
+
+<h3>The Sun</h3>
+<p>The declination and the equation of time come from approximations for the day of the year. The declination formula includes the eccentricity of the Earth’s orbit and stays within 0.2°:</p>
+<math display="block"><mi>δ</mi><mo>=</mo><mo>−</mo><mi>arcsin</mi><mo>(</mo><mn>0.39779</mn><mo>·</mo><mi>cos</mi><mo>(</mo><mn>0.98565</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>+</mo><mn>10</mn><mo>)</mo><mo>+</mo><mn>1.914</mn><mo>°</mo><mo>·</mo><mi>sin</mi><mo>(</mo><mn>0.98565</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>)</mo><mo>)</mo><mo>)</mo></math>
+<math display="block"><mi>E</mi><mo>=</mo><mn>9.87</mn><mo>·</mo><mi>sin</mi><mn>2</mn><mi>B</mi><mo>−</mo><mn>7.53</mn><mo>·</mo><mi>cos</mi><mi>B</mi><mo>−</mo><mn>1.5</mn><mo>·</mo><mi>sin</mi><mi>B</mi></math>
+<math display="block"><mi>B</mi><mo>=</mo><mn>0.989</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>81</mn><mo>)</mo></math>
+<p>The equation of time <i>E</i> (in minutes) is the difference between apparent and mean solar time. Hour angle and altitude above the horizon:</p>
+<math display="block"><mi>H</mi><mo>=</mo><mfrac><mrow><mi>t</mi><mo>+</mo><mn>4</mn><mi>λ</mi><mo>+</mo><mi>E</mi><mo>−</mo><mn>720</mn></mrow><mn>4</mn></mfrac></math>
+<math display="block"><mi>sin</mi><mi>h</mi><mo>=</mo><mi>sin</mi><mi>φ</mi><mi>sin</mi><mi>δ</mi><mo>+</mo><mi>cos</mi><mi>φ</mi><mi>cos</mi><mi>δ</mi><mi>cos</mi><mi>H</mi></math>
+<p>Sunrise and sunset use an altitude of −0.833°, which accounts for atmospheric refraction and the radius of the solar disc:</p>
+<math display="block"><mi>cos</mi><msub><mi>H</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>(</mo><mo>−</mo><mn>0.833</mn><mo>°</mo><mo>)</mo><mo>−</mo><mi>sin</mi><mi>φ</mi><mi>sin</mi><mi>δ</mi></mrow><mrow><mi>cos</mi><mi>φ</mi><mi>cos</mi><mi>δ</mi></mrow></mfrac></math>
+<math display="block"><msub><mi>t</mi><mtext>rise/set</mtext></msub><mo>=</mo><mn>720</mn><mo>−</mo><mn>4</mn><mi>λ</mi><mo>−</mo><mi>E</mi><mo>∓</mo><mn>4</mn><msub><mi>H</mi><mn>0</mn></msub></math>
+<p>The face converts the result from UTC minutes to watch time. The “Sunrise/sunset” slot shows the sunrise while the Sun is below the horizon and the sunset while it is above. The altitude label shows the geometric altitude <i>h</i>, without refraction.</p>
+
+<h3>The Moon</h3>
+<p>The Moon’s place on its ellipse follows from its elongation <i>ψ</i>, its angular distance from the Sun. The face computes it from the main terms of the lunar theory (Meeus), where <i>n</i> is the number of days since 1 January 2000:</p>
+<math display="block"><mi>D</mi><mo>=</mo><mn>297.850</mn><mo>°</mo><mo>+</mo><mn>12.190749</mn><mo>°</mo><mo>·</mo><mi>n</mi></math>
+<math display="block"><mi>M</mi><mo>′</mo><mo>=</mo><mn>134.963</mn><mo>°</mo><mo>+</mo><mn>13.064993</mn><mo>°</mo><mo>·</mo><mi>n</mi></math>
+<math display="block"><mi>M</mi><mo>=</mo><mn>357.529</mn><mo>°</mo><mo>+</mo><mn>0.985600</mn><mo>°</mo><mo>·</mo><mi>n</mi></math>
+<math display="block"><mi>ψ</mi><mo>=</mo><mi>D</mi><mo>+</mo><mn>6.289</mn><mi>sin</mi><mi>M</mi><mo>′</mo><mo>+</mo><mn>1.274</mn><mi>sin</mi><mo>(</mo><mn>2</mn><mi>D</mi><mo>−</mo><mi>M</mi><mo>′</mo><mo>)</mo><mo>+</mo><mn>0.658</mn><mi>sin</mi><mn>2</mn><mi>D</mi><mo>−</mo><mn>2.101</mn><mi>sin</mi><mi>M</mi></math>
+<p>The Moon’s hour angle is <i>H</i> − <i>ψ</i>. For the declination the face takes the point of the ecliptic <i>ψ</i> away from the Sun:</p>
+<math display="block"><msub><mi>δ</mi><mtext>M</mtext></msub><mo>=</mo><mi>arcsin</mi><mo>(</mo><mn>0.3978</mn><mo>·</mo><mi>sin</mi><mo>(</mo><mn>0.9856</mn><mo>°</mo><mo>·</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>80</mn><mo>)</mo><mo>+</mo><mi>ψ</mi><mo>)</mo><mo>)</mo></math>
+<p>The phase (days since new moon) comes from the watch. In each row of the Moon’s disc the lit part runs from <i>c</i> · cos <i>f</i> to <i>c</i>, where <i>c</i> is half the width of the row and <i>f</i> the phase as an angle (360° per 29.53 days). In AOD the same shape is made of two arcs: a half circle along the limb and a half ellipse for the terminator, with a horizontal semi-axis of 11 · |cos <i>f</i>| points.</p>
+
+<h3>The stars</h3>
+<p>The map rotates with local sidereal time:</p>
+<math display="block"><mi>θ</mi><mo>=</mo><mn>280.46</mn><mo>°</mo><mo>+</mo><mn>360.98565</mn><mo>°</mo><mo>·</mo><mi>d</mi><mo>+</mo><mi>λ</mi></math>
+<p>where <i>d</i> is the number of days (with fraction) since 1 January 2000, 12:00 UTC. Star positions come from the Bright Star Catalogue (epoch 2000.0), converted once to a flat polar projection.</p>
+
+<h2 id="accuracy">Accuracy</h2>
+<p>I compared sunrise and sunset times with the NOAA algorithm (Solar Calculator) for every day of 2027 at longitudes 21° E, 74° W and 151° E. The table shows the difference in minutes:</p>
+<table><thead><tr><th>Latitude</th><th>Median</th><th>Largest</th></tr></thead><tbody>
+<tr><td>0°</td><td>0.4 min</td><td>1.5 min</td></tr>
+<tr><td>20°</td><td>0.4 min</td><td>1.6 min</td></tr>
+<tr><td>40°</td><td>0.4 min</td><td>1.8 min</td></tr>
+<tr><td>52°</td><td>0.5 min</td><td>2.1 min</td></tr>
+<tr><td>60°</td><td>0.7 min</td><td>2.4 min</td></tr>
+<tr><td>66°</td><td>1.0 min</td><td>10.2 min</td></tr>
+</tbody></table>
+<p>The remaining difference comes mostly from the approximate equation of time (up to 1.2 minutes). At 66° near the solstice the Sun barely grazes the horizon, so even a fraction of a degree moves the sunrise by several minutes. The face shows the time to the whole minute. Weather apps compute for your exact position, while the face uses whole degrees: 1° of longitude is 4 minutes, and 1° of latitude at 52° N in June is about 5 minutes.</p>
+<p>Sidereal time agrees with the IAU formula to 0.04° in 2027. The stars use epoch 2000.0 positions, and precession has moved them by about 0.4° since then, less than one point on the face. The Moon’s position is approximate: the elongation from the main terms of the theory is good to about 1°, and the declination leaves out the tilt of the Moon’s orbit to the ecliptic, which reaches 5.1°. The Moon on the face shows its direction and rising time well, and its altitude can differ from the real one by a few degrees.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Jean Meeus, <i>Astronomical Algorithms</i>, 2nd ed., Willmann-Bell 1998: lunar theory, sidereal time.</li>
+<li><a href="https://gml.noaa.gov/grad/solcalc/">NOAA Solar Calculator</a>: reference for the sunrise and sunset accuracy test.</li>
+<li>D. Hoffleit, W. H. Warren Jr., <i>Bright Star Catalogue, 5th Revised Ed.</i>, NASA HEASARC: star positions and magnitudes.</li>
+<li><a href="https://developer.android.com/training/wearables/wff">Watch Face Format</a>: the Wear OS watch face format Sol&amp;Luna runs on.</li>
+</ul>
+</main>
+<footer>Radosław Dominiak · NIP 5361783575 · ul. Mazowiecka 59, 05-831 Młochów · <a href="mailto:kontakt@rdominiak.pl">kontakt@rdominiak.pl</a></footer>
+</body></html>

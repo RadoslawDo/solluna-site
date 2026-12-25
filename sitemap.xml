@@ -24,4 +24,16 @@
     <loc>https://solluna.rdominiak.pl/changelog/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
+  <url>
+    <loc>https://solluna.rdominiak.pl/technikalia/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://solluna.rdominiak.pl/technikalia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solluna.rdominiak.pl/en/technical/"/>
+  </url>
+  <url>
+    <loc>https://solluna.rdominiak.pl/en/technical/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://solluna.rdominiak.pl/technikalia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solluna.rdominiak.pl/en/technical/"/>
+  </url>
 </urlset>
